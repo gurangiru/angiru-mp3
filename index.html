@@ -151,6 +151,7 @@ function renderPlaylistManager(){
  const fav=document.createElement('option');fav.value=FAVORITES_VIEW;fav.textContent='★ '+tr('favoritesView');select.appendChild(fav);
  userPlaylists.forEach(p=>{const o=document.createElement('option');o.value=p.id;o.textContent=p.id==='default'?tr('defaultPlaylist'):p.name;select.appendChild(o)});
  select.value=activePlaylistId;
+ $('sharePlaylist').textContent=tr('sharePlaylist');$('importPlaylist').textContent=tr('importPlaylist');
  const destination=$('addToPlaylist');if(destination){const previous=destination.value;destination.innerHTML='';userPlaylists.forEach(p=>{const o=document.createElement('option');o.value=p.id;o.textContent=p.id==='default'?tr('defaultPlaylist'):p.name;destination.appendChild(o)});destination.value=userPlaylists.some(p=>p.id===previous)?previous:(activePlaylistId===FAVORITES_VIEW?'default':activePlaylistId)}
  $('playlistCreate').title=tr('createPlaylist');$('playlistRename').title=tr('renamePlaylist');$('playlistDelete').title=tr('deletePlaylist');
  $('playlistRename').disabled=activePlaylistId==='default'||activePlaylistId===FAVORITES_VIEW;$('playlistDelete').disabled=activePlaylistId==='default'||activePlaylistId===FAVORITES_VIEW;
